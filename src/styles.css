@@ -1,8 +1,5 @@
-/* ============================================================
-   SUB Lab Report Cover Generator — Premium CSS Design System
-   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
-/* ── Google Fonts already loaded from index.html ── */
 
 /* ─── CSS Custom Properties ─── */
 :root {
@@ -857,12 +854,12 @@ textarea { resize: vertical; min-height: 76px; line-height: 1.55; }
 
 /* ─── Export Formats ─── */
 .export-stage {
-  left: -100000px;
-  pointer-events: none;
   position: fixed;
   top: 0;
-  width: max-content;
-  z-index: -1;
+  left: 0;
+  opacity: 0.001;
+  pointer-events: none;
+  z-index: -9999;
 }
 
 .export-panel {

@@ -279,7 +279,7 @@ const TRANSLATIONS = {
     semester: "Semester",
     group: "Group",
     session: "Session",
-    rollNo: "Roll No.",
+    rollNo: "ID",
     regNo: "Reg. No."
   },
   bn: {
@@ -302,7 +302,7 @@ const TRANSLATIONS = {
     semester: "সেমিস্টার",
     group: "গ্রুপ",
     session: "সেশন",
-    rollNo: "রোল নং",
+    rollNo: "ID",
     regNo: "রেজি. নং"
   }
 };
@@ -765,7 +765,7 @@ const fieldGroups = [
     ),
     fields: [
       ["submittedByName","Name"],["status","Status"],["year","Year"],["semester","Semester"],
-      ["group","Group"],["session","Session"],["roll","Roll no."],["registration","Reg. no."]
+      ["group","Group"],["session","Session"],["roll","ID"],["registration","Reg. no."]
     ]
   }
 ];
@@ -949,7 +949,7 @@ async function buildDocxCover(formData, studentRows, selectedPage) {
             formData.groupStudents.forEach((student, index) => {
               submittedByChildren.push(makeDocxParagraph(docx, student.name || "Student Name", { bold: true, spacing: { before: 120, after: 60 } }));
               const rows = [
-                ["Roll No.", student.roll],
+                ["ID", student.roll],
                 ["Reg. No.", student.registration],
                 ["Status", student.status],
                 ["Year", student.year],
@@ -1064,7 +1064,7 @@ ${courseRows}
         ${formData.isGroupMode && formData.groupStudents && formData.groupStudents.length > 0 ? (
           formData.groupStudents.map((student) => {
             const sRows = [
-              ["Roll No.", student.roll],
+              ["ID", student.roll],
               ["Reg. No.", student.registration],
               ["Status", student.status],
               ["Year", student.year],
@@ -1487,7 +1487,7 @@ function CoverPage({
             <div className="group-submission-grid-container">
               {formData.groupStudents.map((student, idx) => {
                 const sRows = [
-                  ["Roll No.", student.roll, "roll"],
+                  ["ID", student.roll, "roll"],
                   ["Reg. No.", student.registration, "registration"],
                   ["Status", student.status, "status"],
                   ["Year", student.year, "year"],
@@ -1794,14 +1794,14 @@ function TransmittalPage({ formData, paperStyle, transmittalData, setTransmittal
             formData.groupStudents.map((s, idx) => (
               <div key={idx} style={{ marginTop: "10px", borderBottom: "1px dashed var(--border-subtle)", paddingBottom: "6px" }}>
                 <p><strong>{s.name || "Student Name"}</strong></p>
-                <p>Roll: {s.roll || "-"}</p>
+                <p>ID: {s.roll || "-"}</p>
                 {s.registration && <p>Registration: {s.registration}</p>}
               </div>
             ))
           ) : (
             <>
               <p><strong>{formData.submittedByName}</strong></p>
-              <p>Roll: {formData.roll}</p>
+              <p>ID: {formData.roll}</p>
               {formData.registration && <p>Registration: {formData.registration}</p>}
             </>
           )}
@@ -2164,7 +2164,7 @@ function CertificatePage({ paperStyle, showRulers, showGrid, showGuides, selecte
         </div>
         <div className="rubric-signoff" style={{ marginTop: "40px" }}>
           <div className="rubric-signoff-line">Student's Signature &amp; Date</div>
-          <div className="rubric-signoff-line">Roll No: {formData?.roll || "_______________"}</div>
+          <div className="rubric-signoff-line">ID: {formData?.roll || "_______________"}</div>
         </div>
       </div>
       <PageNumber formData={formData} offset={pageOffset} />
@@ -4157,7 +4157,7 @@ ${postLabPages !== "auto" ? `- Adjust the length of the generated answers so tha
                           name: "CSE Student Example",
                           fields: {
                             submittedByName: "Joy Kumar",
-                            roll: "2026-CSE-045",
+                            roll: "UG02-69-26-045",
                             registration: "CSE-2026-0987",
                             session: "2025-26",
                             year: "3rd",
@@ -4180,7 +4180,7 @@ ${postLabPages !== "auto" ? `- Adjust the length of the generated answers so tha
                           name: "BBA Student Example",
                           fields: {
                             submittedByName: "Ashikur Rahman",
-                            roll: "2026-BBA-120",
+                            roll: "UG02-69-26-120",
                             registration: "BBA-2026-1123",
                             session: "2025-26",
                             year: "2nd",
@@ -5050,7 +5050,7 @@ ${postLabPages !== "auto" ? `- Adjust the length of the generated answers so tha
                             placeholder="Full Name"
                           />
                         </label>
-                        <label><span>Roll No.</span>
+                        <label><span>ID</span>
                           <input
                             value={student.roll || ""}
                             onChange={(e) => {
@@ -5058,7 +5058,7 @@ ${postLabPages !== "auto" ? `- Adjust the length of the generated answers so tha
                               updated[index] = { ...updated[index], roll: e.target.value };
                               updateField("groupStudents", updated);
                             }}
-                            placeholder="Roll No."
+                            placeholder="ID"
                           />
                         </label>
                         <label><span>Reg. No. (Optional)</span>
@@ -7803,6 +7803,13 @@ function App() {
   }
 
   async function exportCover(format) {
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
+    
+    // Allow React state updates and DOM rendering to flush
+    await new Promise((resolve) => setTimeout(resolve, 150));
+
     const baseName = getExportBaseName(formData);
     const label = exportFormats.find((item) => item.id === format)?.label ?? format.toUpperCase();
     const missingFields = validateBeforeExport();
