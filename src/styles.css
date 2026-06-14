@@ -1657,9 +1657,12 @@ textarea { resize: vertical; min-height: 76px; line-height: 1.55; }
   width: var(--paper-width-px, 794px);
   height: var(--paper-height-px, 1123px);
   font-family: var(--body-font, var(--document-font, "Georgia", "Times New Roman", Times, serif));
-  font-variant-numeric: lining-nums;
-  font-feature-settings: "lnum" 1, "onum" 0;
   border: none;
+}
+
+.paper, .paper * {
+  font-variant-numeric: lining-nums !important;
+  font-feature-settings: "lnum" 1, "onum" 0 !important;
 }
 
 .paper.pattern-dots {
