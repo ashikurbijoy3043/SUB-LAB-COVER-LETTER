@@ -2016,7 +2016,7 @@ dl { display: grid; gap: calc(7px * var(--content-scale)); margin: 0; }
 dl div {
   column-gap: calc(10px * var(--content-scale));
   display: grid;
-  grid-template-columns: calc(95px * var(--content-scale)) 1fr;
+  grid-template-columns: calc(115px * var(--content-scale)) 1fr;
 }
 dt { font-weight: 700; }
 dd { margin: 0; }

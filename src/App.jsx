@@ -65,8 +65,8 @@ const defaultData = {
   teacherDepartment: "Department of Computer Science and Engineering",
   submittedByName: "Ashikur Rahman Joy",
   status: "Undergraduate Student",
-  year: "3rd",
-  semester: "1st",
+  year: "1st",
+  semester: "2nd",
   group: "",
   session: "",
   roll: "UG02-69-26-006",
@@ -86,7 +86,7 @@ const defaultData = {
   courseAlign: "center",
   isGroupMode: false,
   groupStudents: [
-    { name: "ASHIKUR RAHMAN JOY", roll: "UG02-69-26-006", registration: "", status: "Undergraduate Student", year: "1st", semester: "1st", group: "", session: "" }
+    { name: "ASHIKUR RAHMAN JOY", roll: "UG02-69-26-006", registration: "", status: "Undergraduate Student", year: "1st", semester: "2nd", group: "", session: "" }
   ],
   accentColor: "#1e3a5f",
   // Cover design extras
@@ -279,7 +279,7 @@ const TRANSLATIONS = {
     semester: "Semester",
     group: "Group",
     session: "Session",
-    rollNo: "ID",
+    rollNo: "Student ID",
     regNo: "Reg. No."
   },
   bn: {
@@ -302,7 +302,7 @@ const TRANSLATIONS = {
     semester: "সেমিস্টার",
     group: "গ্রুপ",
     session: "সেশন",
-    rollNo: "ID",
+    rollNo: "Student ID",
     regNo: "রেজি. নং"
   }
 };
@@ -765,7 +765,7 @@ const fieldGroups = [
     ),
     fields: [
       ["submittedByName","Name"],["status","Status"],["year","Year"],["semester","Semester"],
-      ["group","Group"],["session","Session"],["roll","ID"],["registration","Reg. no."]
+      ["group","Group"],["session","Session"],["roll","Student ID"],["registration","Reg. no."]
     ]
   }
 ];
@@ -949,7 +949,7 @@ async function buildDocxCover(formData, studentRows, selectedPage) {
             formData.groupStudents.forEach((student, index) => {
               submittedByChildren.push(makeDocxParagraph(docx, student.name || "Student Name", { bold: true, spacing: { before: 120, after: 60 } }));
               const rows = [
-                ["ID", student.roll],
+                ["Student ID", student.roll],
                 ["Reg. No.", student.registration],
                 ["Status", student.status],
                 ["Year", student.year],
@@ -1064,7 +1064,7 @@ ${courseRows}
         ${formData.isGroupMode && formData.groupStudents && formData.groupStudents.length > 0 ? (
           formData.groupStudents.map((student) => {
             const sRows = [
-              ["ID", student.roll],
+              ["Student ID", student.roll],
               ["Reg. No.", student.registration],
               ["Status", student.status],
               ["Year", student.year],
@@ -1487,7 +1487,7 @@ function CoverPage({
             <div className="group-submission-grid-container">
               {formData.groupStudents.map((student, idx) => {
                 const sRows = [
-                  ["ID", student.roll, "roll"],
+                  ["Student ID", student.roll, "roll"],
                   ["Reg. No.", student.registration, "registration"],
                   ["Status", student.status, "status"],
                   ["Year", student.year, "year"],
@@ -1794,14 +1794,14 @@ function TransmittalPage({ formData, paperStyle, transmittalData, setTransmittal
             formData.groupStudents.map((s, idx) => (
               <div key={idx} style={{ marginTop: "10px", borderBottom: "1px dashed var(--border-subtle)", paddingBottom: "6px" }}>
                 <p><strong>{s.name || "Student Name"}</strong></p>
-                <p>ID: {s.roll || "-"}</p>
+                <p>Student ID: {s.roll || "-"}</p>
                 {s.registration && <p>Registration: {s.registration}</p>}
               </div>
             ))
           ) : (
             <>
               <p><strong>{formData.submittedByName}</strong></p>
-              <p>ID: {formData.roll}</p>
+              <p>Student ID: {formData.roll}</p>
               {formData.registration && <p>Registration: {formData.registration}</p>}
             </>
           )}
@@ -2164,7 +2164,7 @@ function CertificatePage({ paperStyle, showRulers, showGrid, showGuides, selecte
         </div>
         <div className="rubric-signoff" style={{ marginTop: "40px" }}>
           <div className="rubric-signoff-line">Student's Signature &amp; Date</div>
-          <div className="rubric-signoff-line">ID: {formData?.roll || "_______________"}</div>
+          <div className="rubric-signoff-line">Student ID: {formData?.roll || "_______________"}</div>
         </div>
       </div>
       <PageNumber formData={formData} offset={pageOffset} />
@@ -5050,7 +5050,7 @@ ${postLabPages !== "auto" ? `- Adjust the length of the generated answers so tha
                             placeholder="Full Name"
                           />
                         </label>
-                        <label><span>ID</span>
+                        <label><span>Student ID</span>
                           <input
                             value={student.roll || ""}
                             onChange={(e) => {
@@ -5058,7 +5058,7 @@ ${postLabPages !== "auto" ? `- Adjust the length of the generated answers so tha
                               updated[index] = { ...updated[index], roll: e.target.value };
                               updateField("groupStudents", updated);
                             }}
-                            placeholder="ID"
+                            placeholder="Student ID"
                           />
                         </label>
                         <label><span>Reg. No. (Optional)</span>
