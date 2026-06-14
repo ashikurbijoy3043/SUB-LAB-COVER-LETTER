@@ -2028,9 +2028,9 @@ dd { margin: 0; }
   border-radius: var(--r-pill);
   font-size: calc(0.97rem * var(--content-scale));
   margin:
-    calc(6px * var(--content-scale))
     auto
-    calc(18px * var(--content-scale));
+    auto
+    auto;
   padding:
     calc(9px * var(--content-scale))
     calc(22px * var(--content-scale));
@@ -2040,7 +2040,7 @@ dd { margin: 0; }
 
 /* Footer */
 footer {
-  margin-top: auto;
+  margin-top: 0;
   padding-bottom: calc(14px * var(--content-scale));
   text-align: center;
 }
