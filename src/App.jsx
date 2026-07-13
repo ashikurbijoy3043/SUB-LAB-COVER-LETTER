@@ -7377,7 +7377,13 @@ function App() {
         const existingIds = new Set(profiles.map(p => p.id));
         const newProfiles = validated.map(item => {
           if (existingIds.has(item.id) || !item.id) {
-            const randomSuffix = window.crypto.getRandomValues(new Uint32Array(1))[0] % 1000;
+            const range = 1000;
+            const maxUnbiased = Math.floor(0x100000000 / range) * range;
+            let randomValue = 0;
+            do {
+              randomValue = window.crypto.getRandomValues(new Uint32Array(1))[0];
+            } while (randomValue >= maxUnbiased);
+            const randomSuffix = randomValue % range;
             item.id = (Date.now() + randomSuffix).toString();
           }
           return item;
